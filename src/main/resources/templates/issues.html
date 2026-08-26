@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org"
-      th:replace="~{plugin:PluginIssues:fragments/layout :: layoutHtml(title = 'Issues',
+      th:replace="~{plugin:PluginJnoasaIssues:fragments/layout :: layoutHtml(title = 'Issues',
       content = ~{::content}, version = ${pluginVersion}, head = null)}">
 <th:block th:fragment="content">
     <th:block th:replace="~{fragments/global-header::header(
@@ -73,7 +73,7 @@
                 </th:block>
                 <div th:if="${#lists.isEmpty(issueItems.items)}"
                      class="piw-flex piw-w-full piw-flex-col piw-items-center piw-justify-center piw-bg-white piw-px-4 piw-py-10">
-                    <img th:src="@{/plugins/PluginIssues/assets/static/img/empty.svg}"
+                    <img th:src="@{/plugins/PluginJnoasaIssues/assets/static/img/empty.svg}"
                          alt="暂无 Issue" width="128">
                     <p class="piw-text-sm piw-text-neutral-500">当前没有匹配的 Issue</p>
                 </div>
