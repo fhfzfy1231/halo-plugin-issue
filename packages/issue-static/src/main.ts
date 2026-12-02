@@ -37,7 +37,25 @@ Alpine.data("issueEditor", issueEditor);
 Alpine.data("issueSubmit", issueSubmit);
 Alpine.data("issueUpdateEditor", issueUpdateEditor);
 Alpine.data("diceBearAvatar", dicebear)
-Alpine.start();
+
+// 注意：不能在这里直接调用 Alpine.start()。
+// 本文件被打包成 IIFE（vite lib.formats = ["iife"], name = "main"），
+// rollup 会把所有 export 的绑定统一放在 IIFE 结尾的 return 语句中赋值，
+// 也就是 `return window.main = nt, nt.closeIssue = ..., nt({})`。
+// 因此语句执行到这一行时，全局 `main` 还不存在，模板里所有 `main.xxx`
+// （x-data="{templateName: main.getSpecialParam('template')}" 等）都会抛
+// ReferenceError，连带整条 x-data 链失效，表现为提交按钮的
+// <span x-text="submitText"> 渲染为空。
+// 这里延后启动，确保 IIFE 的导出绑定已经完成后再扫描 DOM。
+function startAlpine() {
+    Alpine.start();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startAlpine, { once: true });
+} else {
+    queueMicrotask(startAlpine);
+}
 
 const messageUtils = message();
 type ColorSchemeType = "system" | "dark" | "light";
